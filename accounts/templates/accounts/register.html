@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="page-intro">
+    <span class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+    <h1>Join PlanACT</h1>
+    <p>Create your account, discover new adventures and start planning memorable experiences.</p>
+</section>
+
+<section class="activity-form-card">
+
+    <div class="form-card-header">
+        <h2>Create Your Account</h2>
+        <p>Fill in the information below to become part of the PlanACT community.</p>
+    </div>
+
+    <form method="post" class="activity-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                Create Account
+            </button>
+
+            <a href="{% url 'activities' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+<p>
+    Already have an account?
+    <a href="{% url 'login' %}">Log in</a>
+</p>
+
+</section>
+
+{% endblock %}

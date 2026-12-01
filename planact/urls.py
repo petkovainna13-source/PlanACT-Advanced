@@ -29,6 +29,7 @@ urlpatterns = [
     path('categories/', include('categories.urls')),
     path('vibes/', include('vibes.urls')),
     path('planner/', include('planner.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:

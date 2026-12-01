@@ -1,12 +1,38 @@
 <nav class="main-nav" aria-label="Main navigation">
+
     <a href="{% url 'activities' %}">Activities</a>
-    <a href="/activities/create/">+ Activity</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'activity_create' %}">+ Activity</a>
+    {% endif %}
 
     <a href="/categories/">Categories</a>
-    <a href="/categories/create/">+ Category</a>
+
+    {% if perms.categories.add_category %}
+        <a href="/categories/create/">+ Category</a>
+    {% endif %}
 
     <a href="/vibes/">Vibes</a>
-    <a href="/vibes/create/">+ Vibe</a>
+
+    {% if perms.vibes.add_vibe %}
+        <a href="/vibes/create/">+ Vibe</a>
+    {% endif %}
 
     <a href="/planner/" class="nav-highlight">🎲 Surprise Me!</a>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'profile' %}">My Profile</a>
+        <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="nav-logout">Log Out</button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'login' %}">Log In</a>
+
+    {% endif %}
+
 </nav>
