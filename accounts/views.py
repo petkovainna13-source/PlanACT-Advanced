@@ -1,9 +1,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DetailView
+from django.views.generic import CreateView, DetailView, UpdateView
 
-from accounts.forms import AppUserCreationForm
+from accounts.forms import AppUserCreationForm, ProfileEditForm
 
 
 # Create your views here.
@@ -22,6 +22,14 @@ class AppLogoutView(LogoutView):
 class ProfileView(LoginRequiredMixin,DetailView):
     template_name = 'accounts/profile.html'
     context_object_name = 'profile'
+
+    def get_object(self):
+        return self.request.user
+
+class ProfileEditView(LoginRequiredMixin,UpdateView):
+    form_class=ProfileEditForm
+    template_name = 'accounts/profile_edit.html'
+    success_url = reverse_lazy('profile')
 
     def get_object(self):
         return self.request.user

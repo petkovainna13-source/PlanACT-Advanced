@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.validators import MinValueValidator,MaxValueValidator
 from django.db import models
 
@@ -36,6 +37,8 @@ class Activity(models.Model):
     vibes=models.ManyToManyField(Vibe,related_name='activities')
     default_image=models.CharField(choices=IMAGE_CHOICES,max_length=20,null=True,blank=True)
     image=models.ImageField(upload_to='activities/',null=True,blank=True)
+    owner=models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.SET_NULL,
+                            related_name='activities',null=True,blank=True)
 
     def __str__(self):
         return self.name
