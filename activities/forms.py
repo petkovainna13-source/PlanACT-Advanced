@@ -12,7 +12,7 @@ class ActivityBaseForm(forms.ModelForm):
 
     class Meta:
         model=Activity
-        fields='__all__'
+        fields=('name','description','budget','environment','distance','location','pet_friendly','category','vibes')
         labels={
             'name':'Activity Title',
             'description':'Brief Description',
