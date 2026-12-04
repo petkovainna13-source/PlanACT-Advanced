@@ -62,7 +62,7 @@
                 {% if activity.pet_friendly %}
                     <strong>🐶🐱 Pet-friendly</strong>
                 {% else %}
-                    <strong>🚫🐕Not pet-friendly</strong>
+                    <strong>🚫🐕 Not pet-friendly</strong>
                 {% endif %}
             </div>
         </div>
@@ -84,13 +84,17 @@
                 ← Back to Activities
             </a>
 
-            <a href="{% url 'activity_edit' activity.pk %}" class="btn btn-primary">
-                Edit Activity
-            </a>
+            {% if user.is_authenticated and activity.owner_id == user.id %}
 
-            <a href="{% url 'activity_delete' activity.pk %}" class="btn btn-danger">
-                Delete Activity
-            </a>
+                <a href="{% url 'activity_edit' activity.pk %}" class="btn btn-primary">
+                    Edit Activity
+                </a>
+
+                <a href="{% url 'activity_delete' activity.pk %}" class="btn btn-danger">
+                    Delete Activity
+                </a>
+
+            {% endif %}
         </div>
 
     </div>

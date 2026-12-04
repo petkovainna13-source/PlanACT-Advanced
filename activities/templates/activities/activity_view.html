@@ -45,10 +45,19 @@
             </div>
         </div>
     {% else %}
-        <p>No adventures yet. Create your first activity!</p>
-        <a class="btn btn-primary" href="{% url 'activity_create' %}">
-            Create Activity
-        </a>
+        {% if user.is_authenticated %}
+            <p>No adventures yet. Create your first activity!</p>
+            <a class="btn btn-primary"
+               href="{% url 'activity_create' %}">
+                Create Activity
+            </a>
+        {% else %}
+            <p>No adventures yet. Log in to create an activity!</p>
+            <a class="btn btn-primary"
+               href="{% url 'login' %}">
+                Log In
+            </a>
+        {% endif %}
     {% endif %}
 </section>
 
@@ -132,10 +141,12 @@
                             View Details
                         </a>
 
-                        <a class="btn btn-outline"
-                           href="{% url 'activity_edit' activity.pk %}">
-                            Edit
-                        </a>
+                        {% if user.is_authenticated and activity.owner_id == user.id %}
+                            <a class="btn btn-outline"
+                               href="{% url 'activity_edit' activity.pk %}">
+                                Edit
+                            </a>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -150,11 +161,20 @@
                     <p>Try adjusting your preferences to discover more activities.</p>
                 {% else %}
                     <h3>Your adventure collection is waiting!</h3>
-                    <p>No activities available yet. Add your first one.</p>
-                    <a class="btn btn-primary"
-                       href="{% url 'activity_create' %}">
-                        Add Your First Activity
-                    </a>
+
+                    {% if user.is_authenticated %}
+                        <p>No activities available yet. Add your first one.</p>
+                        <a class="btn btn-primary"
+                           href="{% url 'activity_create' %}">
+                            Add Your First Activity
+                        </a>
+                    {% else %}
+                        <p>No activities available yet. Log in to start your adventure.</p>
+                        <a class="btn btn-primary"
+                           href="{% url 'login' %}">
+                            Log In
+                        </a>
+                    {% endif %}
                 {% endif %}
             </div>
         {% endfor %}
