@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -20,10 +19,12 @@
             <p>Keep your adventures organized.</p>
         </div>
 
-        <a href="{% url 'category_create' %}"
-           class="btn btn-primary">
-            + New Category
-        </a>
+        {% if perms.categories.add_category %}
+            <a href="{% url 'category_create' %}"
+               class="btn btn-primary">
+                + New Category
+            </a>
+        {% endif %}
     </div>
 
     <div class="collection-grid">
@@ -44,19 +45,25 @@
                     {% endif %}
                 </p>
 
-                <div class="collection-card-actions">
+                {% if perms.categories.change_category or perms.categories.delete_category %}
+                    <div class="collection-card-actions">
 
-                    <a href="{% url 'category_edit' category.pk %}"
-                       class="btn btn-outline">
-                        Edit
-                    </a>
+                        {% if perms.categories.change_category %}
+                            <a href="{% url 'category_edit' category.pk %}"
+                               class="btn btn-outline">
+                                Edit
+                            </a>
+                        {% endif %}
 
-                    <a href="{% url 'category_delete' category.pk %}"
-                       class="btn btn-secondary">
-                        Delete
-                    </a>
+                        {% if perms.categories.delete_category %}
+                            <a href="{% url 'category_delete' category.pk %}"
+                               class="btn btn-secondary">
+                                Delete
+                            </a>
+                        {% endif %}
 
-                </div>
+                    </div>
+                {% endif %}
 
             </article>
 
@@ -64,15 +71,23 @@
 
             <div class="empty-state">
                 <h3>No Categories Yet</h3>
-                <p>
-                    Create your first category to start organizing
-                    your adventures.
-                </p>
 
-                <a href="{% url 'category_create' %}"
-                   class="btn btn-primary">
-                    + Create Category
-                </a>
+                {% if perms.categories.add_category %}
+                    <p>
+                        Create your first category to start organizing
+                        your adventures.
+                    </p>
+
+                    <a href="{% url 'category_create' %}"
+                       class="btn btn-primary">
+                        + Create Category
+                    </a>
+                {% else %}
+                    <p>
+                        No categories are available yet.
+                        Check back soon for more inspiration.
+                    </p>
+                {% endif %}
             </div>
 
         {% endfor %}

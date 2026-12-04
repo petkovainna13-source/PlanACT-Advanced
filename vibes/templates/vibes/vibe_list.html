@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
@@ -8,7 +7,7 @@
     <h1>Explore Vibes</h1>
     <p>
         Every adventure has a mood.
-        Create and manage the vibes that inspire your next plan.
+        Discover the vibes that inspire your next plan.
     </p>
 </section>
 
@@ -20,10 +19,12 @@
             <p>Find the feeling behind every adventure.</p>
         </div>
 
-        <a href="{% url 'vibe_create' %}"
-           class="btn btn-primary">
-            + New Vibe
-        </a>
+        {% if perms.vibes.add_vibe %}
+            <a href="{% url 'vibe_create' %}"
+               class="btn btn-primary">
+                + New Vibe
+            </a>
+        {% endif %}
     </div>
 
     <div class="collection-grid">
@@ -40,19 +41,25 @@
                     A little inspiration for your next adventure.
                 </p>
 
-                <div class="collection-card-actions">
+                {% if perms.vibes.change_vibe or perms.vibes.delete_vibe %}
+                    <div class="collection-card-actions">
 
-                    <a href="{% url 'vibe_edit' vibe.pk %}"
-                       class="btn btn-outline">
-                        Edit
-                    </a>
+                        {% if perms.vibes.change_vibe %}
+                            <a href="{% url 'vibe_edit' vibe.pk %}"
+                               class="btn btn-outline">
+                                Edit
+                            </a>
+                        {% endif %}
 
-                    <a href="{% url 'vibe_delete' vibe.pk %}"
-                       class="btn btn-secondary">
-                        Delete
-                    </a>
+                        {% if perms.vibes.delete_vibe %}
+                            <a href="{% url 'vibe_delete' vibe.pk %}"
+                               class="btn btn-secondary">
+                                Delete
+                            </a>
+                        {% endif %}
 
-                </div>
+                    </div>
+                {% endif %}
 
             </article>
 
@@ -60,15 +67,23 @@
 
             <div class="empty-state">
                 <h3>No Vibes Yet</h3>
-                <p>
-                    Create your first vibe and start giving
-                    your activities a little personality.
-                </p>
 
-                <a href="{% url 'vibe_create' %}"
-                   class="btn btn-primary">
-                    + Create Vibe
-                </a>
+                {% if perms.vibes.add_vibe %}
+                    <p>
+                        Create your first vibe and start giving
+                        your activities a little personality.
+                    </p>
+
+                    <a href="{% url 'vibe_create' %}"
+                       class="btn btn-primary">
+                        + Create Vibe
+                    </a>
+                {% else %}
+                    <p>
+                        No vibes are available yet.
+                        Check back soon for more inspiration.
+                    </p>
+                {% endif %}
             </div>
 
         {% endfor %}
