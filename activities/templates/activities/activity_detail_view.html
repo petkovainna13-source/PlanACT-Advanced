@@ -100,5 +100,144 @@
     </div>
 
 </article>
+    <section class="reviews-section">
+
+    <div class="reviews-heading">
+        <span class="eyebrow">THE COMMUNITY'S EXPERIENCE</span>
+        <h2>Ratings &amp; Reviews</h2>
+        <p>Discover what others think about this adventure.</p>
+    </div>
+
+    <div class="reviews-summary">
+
+        <div class="rating-overview">
+            {% if count %}
+                <span class="rating-number">
+                    ★ {{ avg_rating|floatformat:1 }} / 5
+                </span>
+
+                <p>Based on {{ count }} review{{ count|pluralize }}</p>
+            {% else %}
+                <span class="rating-number">☆ Not rated yet</span>
+                <p>Be the first to share your experience.</p>
+            {% endif %}
+        </div>
+
+        <div class="review-summary-actions">
+            {% if user.is_authenticated %}
+                {% if not has_reviewed %}
+                    <a href="{% url 'review_create' activity.pk %}"
+                       class="btn btn-primary">
+                        + Write a Review
+                    </a>
+                {% else %}
+                    <span class="review-completed">
+                        ✓ You have reviewed this activity
+                    </span>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}?next={{ request.path|urlencode }}"
+                   class="btn btn-primary">
+                    Log in to Write a Review
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="reviews-list">
+
+        {% for review in reviews %}
+
+            <article class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-author">
+
+                        <div class="review-avatar">
+                            {% if review.author.profile_pic %}
+                                <img src="{{ review.author.profile_pic.url }}"
+                                     alt="Profile picture">
+                            {% elif review.author %}
+                                {{ review.author.username|first|upper }}
+                            {% else %}
+                                ?
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <strong>
+                                {% if review.author %}
+                                    {{ review.author.username }}
+                                {% else %}
+                                    Deleted User
+                                {% endif %}
+                            </strong>
+
+                            <span class="review-date">
+                                {{ review.created_at|date:"d/m/Y" }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="review-stars">
+                        {% if review.rating == 5 %}
+                            ★★★★★
+                        {% elif review.rating == 4 %}
+                            ★★★★☆
+                        {% elif review.rating == 3 %}
+                            ★★★☆☆
+                        {% elif review.rating == 2 %}
+                            ★★☆☆☆
+                        {% else %}
+                            ★☆☆☆☆
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                {% if review.comment %}
+                    <p class="review-comment">
+                        {{ review.comment|linebreaksbr }}
+                    </p>
+                {% else %}
+                    <p class="review-no-comment">
+                        No written comment.
+                    </p>
+                {% endif %}
+
+                {% if user.is_authenticated and review.author_id == user.id %}
+                    <div class="review-actions">
+
+                        <a href="{% url 'review_edit' review.pk %}"
+                           class="btn btn-secondary">
+                            Edit Review
+                        </a>
+
+                        <a href="{% url 'review_delete' review.pk %}"
+                           class="btn btn-danger">
+                            Delete Review
+                        </a>
+
+                    </div>
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <h3>No reviews yet</h3>
+                <p>Every adventure has a story.
+                    Be the first to share yours!</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

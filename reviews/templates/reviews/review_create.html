@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <span class="eyebrow">Share your experience</span>
+        <h1>Review {{ activity.name }}</h1>
+        <p>Help the PlanACT community discover great activities.</p>
+    </section>
+
+    <section class="activity-form-card">
+        <div class="form-card-header">
+            <h2>Write a Review</h2>
+            <p>Rate the activity and share your experience.</p>
+        </div>
+
+        <form method="post" class="activity-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Submit Review
+                </button>
+
+                <a href="{% url 'activity_details' activity.pk %}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

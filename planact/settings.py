@@ -36,7 +36,8 @@ PROJECT_APPS=[
     'categories',
     'planner',
     'vibes',
-    'accounts'
+    'accounts',
+    'reviews'
 ]
 INSTALLED_APPS = [
     'django.contrib.admin',

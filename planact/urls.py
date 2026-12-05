@@ -30,6 +30,7 @@ urlpatterns = [
     path('vibes/', include('vibes.urls')),
     path('planner/', include('planner.urls')),
     path('accounts/', include('accounts.urls')),
+    path('reviews/', include('reviews.urls')),
 ]
 
 if settings.DEBUG:

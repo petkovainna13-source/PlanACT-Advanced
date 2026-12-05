@@ -1,6 +1,7 @@
 
 
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Avg
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, UpdateView, DeleteView, ListView
 
@@ -8,7 +9,7 @@ from activities.forms import (ActivityCreateForm,
                               ActivityEditForm, ActivityDeleteForm, ActivityFilterForm)
 from activities.helpers import filter_activities
 from activities.models import Activity
-
+from django.db.models import Avg
 
 # Create your views here.
 
@@ -80,6 +81,28 @@ class ActivityDetailView(DetailView):
     pk_url_kwarg = 'activity_id'
     context_object_name='activity'
     template_name='activities/activity_detail_view.html'
+
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        reviews=self.object.reviews.all().order_by('-created_at')
+        avg_rating=reviews.aggregate(average=Avg('rating'))['average']
+        count=self.object.reviews.count()
+
+        has_reviewed=False
+        user_review=None
+        if self.request.user.is_authenticated:
+            review=reviews.filter(author=self.request.user).first()
+            if review is not None:
+                has_reviewed=True
+                user_review=review
+
+        context['reviews']=reviews
+        context['avg_rating']=avg_rating
+        context['count']=count
+        context['has_reviewed']=has_reviewed
+        context['user_review']=user_review
+
+        return context
 
 
 
