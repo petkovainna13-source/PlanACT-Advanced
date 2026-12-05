@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">Think it. Plan it. Do it.</p>
+        <h1>Create a Plan</h1>
+        <p>Bring your favourite activities together.</p>
+    </section>
+
+    <section class="activity-form-card">
+        <div class="form-card-header">
+            <h2>Plan your next adventure</h2>
+            <p>Choose your activities, date and visibility.</p>
+        </div>
+
+        <form method="post" class="activity-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Create Plan
+                </button>
+                <a href="{% url 'my_plans' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

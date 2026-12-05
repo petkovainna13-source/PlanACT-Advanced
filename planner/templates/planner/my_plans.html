@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">Your personal planner</p>
+        <h1>My Plans</h1>
+        <p>Create, organise and revisit your adventures.</p>
+        <a href="{% url 'plan_create' %}" class="btn btn-primary">
+            + New Plan
+        </a>
+    </section>
+
+    <section class="collection-section">
+        <div class="collection-heading">
+            <h2>Created by me</h2>
+        </div>
+
+        <div class="collection-grid">
+            {% for plan in my_plans %}
+                <article class="collection-card">
+                    <div class="collection-card-icon">📅</div>
+                    <h3>{{ plan.title }}</h3>
+
+                    <div class="collection-description">
+                        <p>{{ plan.date|date:"d M Y" }}</p>
+                        <p>{{ plan.get_visibility_display }}</p>
+                        <p>Activities: {{ plan.activities.count }}</p>
+                        <p>Saved by {{ plan.saved_count }} users</p>
+                    </div>
+
+                    <div class="collection-card-actions">
+                        <a href="{% url 'plan_details' plan.pk %}"
+                           class="btn btn-primary">View Details</a>
+                        <a href="{% url 'plan_edit' plan.pk %}"
+                           class="btn btn-secondary">Edit</a>
+                        <a href="{% url 'plan_delete' plan.pk %}"
+                           class="btn btn-secondary">Delete</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <p>You haven't created any plans yet.</p>
+                    <a href="{% url 'plan_create' %}"
+                       class="btn btn-primary">Create Your First Plan</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="collection-heading">
+            <h2>Shared with me</h2>
+        </div>
+
+        <div class="collection-grid">
+            {% for plan in shared_plans %}
+                <article class="collection-card">
+                    <div class="collection-card-icon">👥</div>
+                    <h3>{{ plan.title }}</h3>
+
+                    <div class="collection-description">
+                        <p>Shared by {{ plan.owner.username }}</p>
+                        <p>{{ plan.date|date:"d M Y" }}</p>
+                        <p>Activities: {{ plan.activities.count }}</p>
+                    </div>
+
+                    <div class="collection-card-actions">
+                        <a href="{% url 'plan_details' plan.pk %}"
+                           class="btn btn-primary">View Details</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <p>No plans have been shared with you yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="collection-heading">
+            <h2>Saved by me</h2>
+        </div>
+
+        <div class="collection-grid">
+            {% for plan in saved_plans %}
+                <article class="collection-card">
+                    <div class="collection-card-icon">🔖</div>
+                    <h3>{{ plan.title }}</h3>
+
+                    <div class="collection-description">
+                        <p>Created by {{ plan.owner.username }}</p>
+                        <p>{{ plan.date|date:"d M Y" }}</p>
+                        <p>{{ plan.get_visibility_display }}</p>
+                    </div>
+
+                    <div class="collection-card-actions">
+                        <a href="{% url 'plan_details' plan.pk %}"
+                           class="btn btn-primary">View Details</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <p>You haven't saved any accessible plans yet.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

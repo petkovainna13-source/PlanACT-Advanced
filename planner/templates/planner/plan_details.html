@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">Your next adventure</p>
+        <h1>{{ plan.title }}</h1>
+        <p>Created by {{ plan.owner.username }}</p>
+    </section>
+
+    <section class="profile-card">
+        <div class="profile-section">
+            <h2>Plan Information</h2>
+
+            <div class="profile-info-grid">
+                <div>
+                    <strong>Planned date</strong>
+                    <p>{{ plan.date|date:"d M Y" }}</p>
+                </div>
+
+                <div>
+                    <strong>Visibility</strong>
+                    <p>{{ plan.get_visibility_display }}</p>
+                </div>
+
+                <div>
+                    <strong>Total budget</strong>
+                    <p>{{ plan.total_budget|floatformat:2 }}</p>
+                </div>
+
+                <div>
+                    <strong>Saved by</strong>
+                    <p>{{ plan.saved_count }} users</p>
+                </div>
+            </div>
+        </div>
+
+        {% if user.is_authenticated and user.id == plan.owner_id %}
+            {% if plan.visibility == 'shared' %}
+                <div class="profile-section">
+                    <h2>Shared with</h2>
+                    {% for recipient in plan.shared_with.all %}
+                        <p>{{ recipient.username }}</p>
+                    {% empty %}
+                        <p>No recipients.</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="profile-section">
+                <h2>Saved by</h2>
+                {% for saver in plan.saved_by.all %}
+                    <p>{{ saver.username }}</p>
+                {% empty %}
+                    <p>Nobody has saved this plan yet.</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-actions">
+            {% if user.is_authenticated %}
+                {% if user.id == plan.owner_id %}
+                    <a href="{% url 'plan_edit' plan.pk %}"
+                       class="btn btn-primary">Edit Plan</a>
+                    <a href="{% url 'plan_delete' plan.pk %}"
+                       class="btn btn-secondary">Delete Plan</a>
+                {% endif %}
+
+                <a href="{% url 'my_plans' %}"
+                   class="btn btn-secondary">My Plans</a>
+            {% endif %}
+
+            <a href="{% url 'activities' %}"
+               class="btn btn-secondary">Browse Activities</a>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="collection-heading">
+            <h2>Planned Activities</h2>
+        </div>
+
+        <div class="collection-grid">
+            {% for activity in plan.activities.all %}
+                <article class="collection-card">
+                    <div class="collection-card-icon">✨</div>
+                    <h3>{{ activity.name }}</h3>
+
+                    <div class="collection-description">
+                        <p>{{ activity.description|truncatewords:25 }}</p>
+                        <p>{{ activity.location }}</p>
+                        <p>Budget: {{ activity.budget }}</p>
+                    </div>
+
+                    <div class="collection-card-actions">
+                        <a href="{% url 'activity_details' activity.pk %}"
+                           class="btn btn-primary">View Activity</a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <p>This plan contains no activities.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

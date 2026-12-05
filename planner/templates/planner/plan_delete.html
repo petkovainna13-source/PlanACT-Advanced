@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">Manage your plans</p>
+        <h1>Delete Plan</h1>
+        <p>Are you sure you want to delete {{ plan.title }}?</p>
+    </section>
+
+    <section class="activity-form-card">
+        <div class="form-card-header">
+            <h2>Confirm deletion</h2>
+            <p>
+                This action cannot be undone.
+                The plan will also be removed from other users'
+                shared and saved collections.
+                The individual activities will not be deleted.
+            </p>
+        </div>
+
+        <form method="post" class="activity-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">
+                    Delete Plan
+                </button>
+                <a href="{% url 'plan_details' plan.pk %}"
+                   class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}
