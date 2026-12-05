@@ -3,8 +3,9 @@ from pkgutil import get_data
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpRequest
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.views import View
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 
 from activities.helpers import filter_activities
@@ -131,4 +132,27 @@ class ActivityPlanDeleteView(LoginRequiredMixin,DeleteView):
         context['form']=ActivityPlanDeleteForm(instance=self.object)
         return context
 
+class ActivityPlanExploreView(ListView):
+    model = ActivityPlan
+    template_name = 'planner/explore_plans.html'
+    context_object_name='public_plans'
 
+    def get_queryset(self):
+        queryset=ActivityPlan.objects.filter(visibility=ActivityPlan.VISIBILITY.PUBLIC).order_by('date')
+        return queryset
+
+class ActivityPlanSaveView(LoginRequiredMixin,View):
+    def post(self,request,plan_id):
+        user=self.request.user
+        queryset=ActivityPlan.objects.filter(Q(visibility=ActivityPlan.VISIBILITY.PUBLIC) |
+                                             (Q(visibility=ActivityPlan.VISIBILITY.SHARED) & Q(shared_with=user)
+                                              )
+                                             ).exclude(Q(owner=user)).distinct()
+        plan=get_object_or_404(queryset,pk=plan_id)
+
+        if plan.saved_by.filter(pk=user.pk).exists():
+            plan.saved_by.remove(user)
+        else:
+            plan.saved_by.add(user)
+
+        return redirect('plan_details',plan_id=plan.pk)

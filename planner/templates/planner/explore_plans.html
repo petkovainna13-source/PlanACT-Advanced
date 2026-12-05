@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <p class="eyebrow">Find your inspiration</p>
+        <h1>Explore Plans</h1>
+        <p>Discover adventures planned by the PlanACT community.</p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'plan_create' %}" class="btn btn-primary">
+                + Create Your Own Plan
+            </a>
+        {% endif %}
+    </section>
+
+    <section class="collection-section">
+        <div class="collection-heading">
+            <h2>Public Plans</h2>
+        </div>
+
+        <div class="collection-grid">
+            {% for plan in public_plans %}
+                <article class="collection-card">
+                    <div class="collection-card-icon">🌍</div>
+
+                    <h3>{{ plan.title }}</h3>
+
+                    <div class="collection-description">
+                        <p>Created by {{ plan.owner.username }}</p>
+                        <p>Date: {{ plan.date|date:"d/m/Y" }}</p>
+                        <p>Activities: {{ plan.activities.count }}</p>
+                        <p>Total budget: {{ plan.total_budget|floatformat:2 }}</p>
+                        <p>Saved by {{ plan.saved_count }} users</p>
+                    </div>
+
+                    <div class="collection-card-actions">
+                        <a href="{% url 'plan_details' plan.pk %}"
+                           class="btn btn-primary">
+                            View Details
+                        </a>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>No public plans yet</h3>
+                    <p>New adventures will appear here soon.</p>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'plan_create' %}"
+                           class="btn btn-primary">
+                            Create a Plan
+                        </a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

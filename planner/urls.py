@@ -3,7 +3,7 @@ from django.views import View
 
 from planner import views
 from planner.views import ActivityPlanCreateView, ActivityPlanListView, ActivityPlanDetailView, ActivityPlanEditView, \
-    ActivityPlanDeleteView
+    ActivityPlanDeleteView, ActivityPlanExploreView, ActivityPlanSaveView
 
 urlpatterns = [
     path('',views.random_activity_view,name='random_activity'),
@@ -12,4 +12,6 @@ urlpatterns = [
     path('plans/<int:plan_id>', ActivityPlanDetailView.as_view(), name='plan_details'),
     path('plans/<int:plan_id>/edit/', ActivityPlanEditView.as_view(), name='plan_edit'),
     path('plans/<int:plan_id>/delete/', ActivityPlanDeleteView.as_view(), name='plan_delete'),
+    path('plans/explore/', ActivityPlanExploreView.as_view(), name='plan_explore'),
+    path('plans/<int:plan_id>/save/', ActivityPlanSaveView.as_view(), name='plan_save'),
 ]

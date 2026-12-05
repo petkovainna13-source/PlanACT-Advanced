@@ -14,7 +14,7 @@
             <div class="profile-info-grid">
                 <div>
                     <strong>Planned date</strong>
-                    <p>{{ plan.date|date:"d M Y" }}</p>
+                    <p>{{ plan.date|date:"d/m/Y" }}</p>
                 </div>
 
                 <div>
@@ -38,6 +38,7 @@
             {% if plan.visibility == 'shared' %}
                 <div class="profile-section">
                     <h2>Shared with</h2>
+
                     {% for recipient in plan.shared_with.all %}
                         <p>{{ recipient.username }}</p>
                     {% empty %}
@@ -48,6 +49,7 @@
 
             <div class="profile-section">
                 <h2>Saved by</h2>
+
                 {% for saver in plan.saved_by.all %}
                     <p>{{ saver.username }}</p>
                 {% empty %}
@@ -60,17 +62,45 @@
             {% if user.is_authenticated %}
                 {% if user.id == plan.owner_id %}
                     <a href="{% url 'plan_edit' plan.pk %}"
-                       class="btn btn-primary">Edit Plan</a>
+                       class="btn btn-primary">
+                        Edit Plan
+                    </a>
+
                     <a href="{% url 'plan_delete' plan.pk %}"
-                       class="btn btn-secondary">Delete Plan</a>
+                       class="btn btn-danger">
+                        Delete Plan
+                    </a>
+                {% else %}
+                    <form method="post" action="{% url 'plan_save' plan.pk %}">
+                        {% csrf_token %}
+                
+                        {% if user in plan.saved_by.all %}
+                            <button type="submit" class="btn btn-secondary">
+                                Unsave Plan
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-primary">
+                                Save Plan
+                            </button>
+                        {% endif %}
+                    </form>
                 {% endif %}
 
                 <a href="{% url 'my_plans' %}"
-                   class="btn btn-secondary">My Plans</a>
+                   class="btn btn-secondary">
+                    My Plans
+                </a>
             {% endif %}
 
+            <a href="{% url 'plan_explore' %}"
+               class="btn btn-secondary">
+                Explore Plans
+            </a>
+
             <a href="{% url 'activities' %}"
-               class="btn btn-secondary">Browse Activities</a>
+               class="btn btn-secondary">
+                Browse Activities
+            </a>
         </div>
     </section>
 
@@ -83,17 +113,20 @@
             {% for activity in plan.activities.all %}
                 <article class="collection-card">
                     <div class="collection-card-icon">✨</div>
+
                     <h3>{{ activity.name }}</h3>
 
                     <div class="collection-description">
                         <p>{{ activity.description|truncatewords:25 }}</p>
                         <p>{{ activity.location }}</p>
-                        <p>Budget: {{ activity.budget }}</p>
+                        <p>Budget: {{ activity.budget|floatformat:2 }}</p>
                     </div>
 
                     <div class="collection-card-actions">
                         <a href="{% url 'activity_details' activity.pk %}"
-                           class="btn btn-primary">View Activity</a>
+                           class="btn btn-primary">
+                            View Activity
+                        </a>
                     </div>
                 </article>
             {% empty %}

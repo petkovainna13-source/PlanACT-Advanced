@@ -1,6 +1,7 @@
 <nav class="main-nav" aria-label="Main navigation">
 
     <a href="{% url 'activities' %}">Activities</a>
+    <a href="{% url 'plan_explore' %}">Explore Plans</a>
 
     {% if user.is_authenticated %}
         <a href="{% url 'activity_create' %}">+ Activity</a>
