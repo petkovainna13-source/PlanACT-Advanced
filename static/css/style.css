@@ -2111,3 +2111,246 @@ button {
         text-align: center;
     }
 }
+
+
+/* =========================
+   Discussion Section
+   ========================= */
+
+.discussion-section {
+    margin: 32px 0;
+    padding: 28px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(92, 32, 24, 0.08);
+}
+
+.discussion-heading {
+    margin-bottom: 22px;
+}
+
+.discussion-heading h2 {
+    color: var(--terracotta);
+    margin-bottom: 6px;
+}
+
+.discussion-heading p {
+    color: #777;
+    font-size: 0.92rem;
+}
+
+.discussion-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 18px;
+    background: var(--blush);
+    border-radius: 14px;
+}
+
+.discussion-message {
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(92, 32, 24, 0.08);
+}
+
+.discussion-message-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.discussion-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.discussion-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discussion-author {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.discussion-author strong {
+    color: var(--terracotta);
+}
+
+.discussion-author span {
+    font-size: 0.78rem;
+    color: #777;
+}
+
+.discussion-text {
+    color: #333;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.discussion-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.discussion-delete {
+    color: var(--clay);
+    font-size: 0.82rem;
+    text-decoration: none;
+}
+
+.discussion-delete:hover {
+    text-decoration: underline;
+}
+
+.discussion-empty {
+    padding: 24px;
+    text-align: center;
+    color: var(--terracotta);
+}
+
+.discussion-form {
+    margin-top: 24px;
+}
+
+.discussion-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.discussion-login {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--blush);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.discussion-login a {
+    color: var(--blue-dark);
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .discussion-section {
+        padding: 16px;
+    }
+
+    .discussion-messages {
+        padding: 10px;
+        max-height: 400px;
+    }
+
+    .discussion-message {
+        padding: 12px;
+    }
+}
+
+
+
+/* =========================
+   Two-row Navigation
+   ========================= */
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+}
+
+.main-nav .nav-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.main-nav .nav-group a {
+    display: block;
+    text-align: center;
+    white-space: nowrap;
+    padding: 9px 12px;
+}
+
+.main-nav .nav-sub-link {
+    font-size: 0.80rem;
+    font-weight: 400;
+    color: var(--blush);
+}
+
+.main-nav .nav-surprise {
+    align-self: flex-start;
+    margin-right: 8px;
+}
+
+.main-nav .nav-highlight {
+    padding: 14px 20px;
+    border-radius: 30px;
+}
+
+.main-nav .logout-form {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav .nav-logout {
+    background: transparent;
+    border: none;
+    color: var(--blush);
+    font-family: inherit;
+    font-size: 0.80rem;
+    font-weight: 400;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.main-nav .nav-logout:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+}
+
+/* Responsive Navigation */
+
+@media (max-width: 600px) {
+    .main-nav {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .main-nav .nav-surprise {
+        flex-basis: 100%;
+        margin-right: 0;
+        margin-bottom: 6px;
+    }
+
+    .main-nav .nav-group a,
+    .main-nav .nav-logout {
+        padding: 8px 10px;
+    }
+}

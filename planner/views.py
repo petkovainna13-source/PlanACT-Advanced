@@ -4,12 +4,13 @@ from pkgutil import get_data
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpRequest
 from django.shortcuts import render, get_object_or_404, redirect
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
 
 from activities.helpers import filter_activities
 from activities.models import Activity
+from discussions.forms import MessageForm
 from planact.mixins import DisabledFieldsMixin
 from planner.forms import ActivityPickerForm, ActivityPlanForm, ActivityPlanDeleteForm
 from planner.models import ActivityPlan
@@ -98,6 +99,14 @@ class ActivityPlanDetailView(DetailView):
                                                   )
                                                  ).distinct()
         return queryset
+
+    def get_context_data(self, **kwargs):
+        context=super().get_context_data(**kwargs)
+        context['discussion_messages']=self.object.messages.all()
+        context['message_form']= MessageForm()
+        context['discussion_create_url']=reverse('plan_message_create',kwargs={'plan_id':self.object.pk})
+
+        return context
 
 class ActivityPlanEditView(LoginRequiredMixin,UpdateView):
     model = ActivityPlan

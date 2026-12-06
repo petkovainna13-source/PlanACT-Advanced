@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="page-intro">
+        <span class="eyebrow">Connect and share</span>
+        <h1>Join the Discussion</h1>
+        <p>Share your thoughts, ideas and experiences.</p>
+    </section>
+
+    <section class="activity-form-card">
+        <div class="form-card-header">
+            {% if activity %}
+                <h2>{{ activity.name }}</h2>
+            {% elif plan %}
+                <h2>{{ plan.title }}</h2>
+            {% endif %}
+        </div>
+
+        <form method="post" class="activity-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Post Message
+                </button>
+
+                {% if activity %}
+                    <a href="{% url 'activity_details' activity.pk %}"
+                       class="btn btn-secondary">Cancel</a>
+                {% elif plan %}
+                    <a href="{% url 'plan_details' plan.pk %}"
+                       class="btn btn-secondary">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+{% endblock %}

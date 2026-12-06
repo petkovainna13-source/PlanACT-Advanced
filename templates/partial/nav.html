@@ -1,40 +1,72 @@
+
 <nav class="main-nav" aria-label="Main navigation">
 
-    <a href="{% url 'activities' %}">Activities</a>
-    <a href="{% url 'plan_explore' %}">Explore Plans</a>
+    <div class="nav-group nav-surprise">
+        <a href="/planner/" class="nav-highlight">🎲 Surprise Me!</a>
+    </div>
 
-    {% if user.is_authenticated %}
-        <a href="{% url 'activity_create' %}">+ Activity</a>
-        <a href="{% url 'my_plans' %}">My Plans</a>
-    {% endif %}
+    <div class="nav-group">
+        <a href="{% url 'activities' %}">Activities</a>
 
-    <a href="/categories/">Categories</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'activity_create' %}" class="nav-sub-link">
+                + Activity
+            </a>
+        {% endif %}
+    </div>
 
-    {% if perms.categories.add_category %}
-        <a href="/categories/create/">+ Category</a>
-    {% endif %}
+    <div class="nav-group">
+        <a href="{% url 'plan_explore' %}">Explore Plans</a>
 
-    <a href="/vibes/">Vibes</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'my_plans' %}" class="nav-sub-link">
+                My Plans
+            </a>
+        {% endif %}
+    </div>
 
-    {% if perms.vibes.add_vibe %}
-        <a href="/vibes/create/">+ Vibe</a>
-    {% endif %}
+    <div class="nav-group">
+        <a href="/categories/">Categories</a>
 
-    <a href="/planner/" class="nav-highlight">🎲 Surprise Me!</a>
+        {% if perms.categories.add_category %}
+            <a href="/categories/create/" class="nav-sub-link">
+                + Category
+            </a>
+        {% endif %}
+    </div>
 
-    {% if user.is_authenticated %}
+    <div class="nav-group">
+        <a href="/vibes/">Vibes</a>
 
-        <a href="{% url 'profile' %}">My Profile</a>
-        <form method="post" action="{% url 'logout' %}" class="logout-form">
-            {% csrf_token %}
-            <button type="submit" class="nav-logout">Log Out</button>
-        </form>
+        {% if perms.vibes.add_vibe %}
+            <a href="/vibes/create/" class="nav-sub-link">
+                + Vibe
+            </a>
+        {% endif %}
+    </div>
 
-    {% else %}
+    <div class="nav-group">
+        {% if user.is_authenticated %}
 
-        <a href="{% url 'register' %}">Register</a>
-        <a href="{% url 'login' %}">Log In</a>
+            <a href="{% url 'profile' %}">My Profile</a>
 
-    {% endif %}
+            <form method="post"
+                  action="{% url 'logout' %}"
+                  class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-logout">
+                    Log Out
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'login' %}" class="nav-sub-link">
+                Log In
+            </a>
+
+        {% endif %}
+    </div>
 
 </nav>

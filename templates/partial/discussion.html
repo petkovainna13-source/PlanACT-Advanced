@@ -1,0 +1,74 @@
+
+<section class="discussion-section">
+    <div class="discussion-heading">
+        <h2>💬 Discussion</h2>
+        <p>Connect, share ideas and plan together.</p>
+    </div>
+
+    <div class="discussion-messages">
+        {% for discussion_message in discussion_messages %}
+            <article class="discussion-message">
+                <div class="discussion-message-header">
+                    <div class="discussion-avatar">
+                        {% if discussion_message.author.profile_pic %}
+                            <img src="{{ discussion_message.author.profile_pic.url }}"
+                                 alt="Profile picture">
+                        {% elif discussion_message.author %}
+                            {{ discussion_message.author.username|first|upper }}
+                        {% else %}
+                            ?
+                        {% endif %}
+                    </div>
+
+                    <div class="discussion-author">
+                        <strong>
+                            {{ discussion_message.author.username|default:"Deleted User" }}
+                        </strong>
+                        <span>
+                            {{ discussion_message.created_at|date:"d/m/Y H:i" }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="discussion-text">
+                    {{ discussion_message.text|linebreaksbr }}
+                </div>
+
+                {% if user.is_authenticated and discussion_message.author_id == user.id %}
+                    <div class="discussion-actions">
+                        <a href="{% url 'message_delete' discussion_message.pk %}"
+                           class="discussion-delete">
+                            Delete
+                        </a>
+                    </div>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="discussion-empty">
+                <p>No messages yet. Start the conversation!</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if user.is_authenticated %}
+        <form method="post"
+              action="{{ discussion_create_url }}"
+              class="discussion-form activity-form">
+            {% csrf_token %}
+            {{ message_form.as_p }}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    Post Message
+                </button>
+            </div>
+        </form>
+    {% else %}
+        <div class="discussion-login">
+            <a href="{% url 'login' %}?next={{ request.path|urlencode }}">
+                Log in
+            </a>
+            to join the discussion.
+        </div>
+    {% endif %}
+</section>

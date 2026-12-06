@@ -2,7 +2,7 @@
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, DetailView, UpdateView, DeleteView, ListView
 
 from activities.forms import (ActivityCreateForm,
@@ -10,6 +10,9 @@ from activities.forms import (ActivityCreateForm,
 from activities.helpers import filter_activities
 from activities.models import Activity
 from django.db.models import Avg
+
+from discussions.forms import MessageForm
+
 
 # Create your views here.
 
@@ -101,6 +104,9 @@ class ActivityDetailView(DetailView):
         context['count']=count
         context['has_reviewed']=has_reviewed
         context['user_review']=user_review
+        context['discussion_messages']=self.object.messages.all()
+        context['message_form']= MessageForm()
+        context['discussion_create_url']=reverse('activity_message_create',kwargs={'activity_id':self.object.pk})
 
         return context
 

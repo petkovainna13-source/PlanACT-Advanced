@@ -31,6 +31,7 @@ urlpatterns = [
     path('planner/', include('planner.urls')),
     path('accounts/', include('accounts.urls')),
     path('reviews/', include('reviews.urls')),
+    path('discussions/', include('discussions.urls')),
 ]
 
 if settings.DEBUG:
