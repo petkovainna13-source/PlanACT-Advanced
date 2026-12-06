@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
@@ -34,7 +35,8 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
             form.instance.author = self.request.user
             form.instance.activity = self.activity
         response=super().form_valid(form)
-        send_review_email.delay_on_commit(self.object.pk)
+        if settings.ENABLE_REVIEW_EMAIL:
+            send_review_email.delay_on_commit(self.object.pk)
         return response
 
     def get_context_data(self, **kwargs):

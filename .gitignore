@@ -15,3 +15,12 @@ db_backup.sqlite3
 
 # Environment variables / secrets
 .env
+
+# Uploaded media files
+media/
+
+# Collected static files
+staticfiles/
+
+# Application logs
+logs/
