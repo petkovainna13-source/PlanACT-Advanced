@@ -9,7 +9,7 @@ from activities.models import Activity
 from planact.mixins import DisabledFieldsMixin
 from reviews.forms import ReviewForm, ReviewDeleteForm
 from reviews.models import Review
-
+from reviews.tasks import send_review_email
 
 # Create your views here.
 class ReviewCreateView(LoginRequiredMixin, CreateView):
@@ -33,7 +33,9 @@ class ReviewCreateView(LoginRequiredMixin, CreateView):
         else:
             form.instance.author = self.request.user
             form.instance.activity = self.activity
-        return super().form_valid(form)
+        response=super().form_valid(form)
+        send_review_email.delay_on_commit(self.object.pk)
+        return response
 
     def get_context_data(self, **kwargs):
         context=super().get_context_data(**kwargs)
