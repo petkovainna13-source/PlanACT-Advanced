@@ -160,7 +160,7 @@ CELERY_TIMEZONE='Europe/Sofia'
 EMAIL_BACKEND='django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL=	'notifications@planact.example'
 
-ENABLE_REVIEW_EMAIL=os.getenv('ENABLE_REVIEW_NOTIFICATIONS','False')=='True'
+ENABLE_REVIEW_EMAIL=os.getenv('ENABLE_REVIEW_EMAIL','False')=='True'
 
 SECURE_SSL_REDIRECT=not DEBUG
 SESSION_COOKIE_SECURE=not DEBUG

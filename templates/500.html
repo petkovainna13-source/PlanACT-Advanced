@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="error-page">
+
+    <div class="error-illustration">
+        <span class="error-compass">🧭</span>
+        <span class="error-number">500</span>
+    </div>
+
+    <span class="eyebrow">AN UNEXPECTED DETOUR</span>
+
+    <h1>Oops... Adventure Interrupted!</h1>
+
+    <p class="error-message">
+        Something went wrong on our side.
+        <br>
+        Even the best adventures have unexpected obstacles.
+    </p>
+
+    <p class="error-subtext">
+        Please try again in a little while.
+    </p>
+
+    <a href="{% url 'activities' %}" class="btn btn-primary">
+        Explore Activities
+    </a>
+
+</section>
+
+{% endblock %}

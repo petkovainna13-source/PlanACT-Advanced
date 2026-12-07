@@ -9,9 +9,9 @@ venv/
 __pycache__/
 *.pyc
 
-# Local database
-db.sqlite3
-db_backup.sqlite3
+# Local databases
+*.sqlite
+*.sqlite3
 
 # Environment variables / secrets
 .env
