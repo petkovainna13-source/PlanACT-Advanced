@@ -12,7 +12,16 @@ class ActivityBaseForm(forms.ModelForm):
 
     class Meta:
         model=Activity
-        fields=('name','description','budget','environment','distance','location','pet_friendly','category','vibes')
+        fields=('name',
+                'description',
+                'budget',
+                'environment',
+                'distance',
+                'location',
+                'pet_friendly',
+                'category',
+                'vibes',
+                'image')
         labels={
             'name':'Activity Title',
             'description':'Brief Description',
@@ -23,6 +32,7 @@ class ActivityBaseForm(forms.ModelForm):
             'pet_friendly':'Pet-Friendly',
             'category':'Category',
             'vibes':'Vibes',
+            'image':'Activity Image',
         }
         widgets={
             'name':forms.TextInput(attrs={'placeholder':'e.g. Go snowboarding'}),
